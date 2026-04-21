@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swathi Muraliganesh | SUTD ESD Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:  #040a08;
+    --bg2: #070e0b;
+    --bg3: #0a1410;
+    --green: #00c97a;
+    --green-dim: #00c97a80;
+    --green-glow: #00c97a14;
+    --amber: #f5a623;
+    --amber-dim: #f5a62322;
+    --text: #eef5f0;
+    --text-dim: #c4d9cc;
+    --text-muted: #7a9e88;
+    --border: #0f1e16;
+    --border-bright: #162b1e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--green); }
+
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px; opacity: 0.45; pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: linear-gradient(180deg, #040a08 60%, transparent 100%);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--green); letter-spacing: 0.15em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: #b8ccbf; text-decoration: none; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-status { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-dim); }
+  .status-dot { width: 6px; height: 6px; background: var(--amber); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 60px 60px; z-index: 1; overflow: hidden; }
+  .hero-bg-text { position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22vw; color: transparent; -webkit-text-stroke: 1px var(--border-bright); line-height: 1; pointer-events: none; user-select: none; opacity: 0.5; }
+  .hero-content { max-width: 760px; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 28px; }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--green); }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(42px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.02em; color: var(--text); margin-bottom: 8px; }
+  h1 .accent { color: var(--green); font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; }
+  .hero-subtitle { font-size: 13px; color: var(--text-dim); letter-spacing: 0.05em; margin-bottom: 36px; }
+  .hero-bio { font-size: 13px; color: var(--text-dim); line-height: 1.9; max-width: 600px; margin-bottom: 48px; padding-left: 20px; border-left: 2px solid var(--green); }
+  .hero-bio span { color: var(--amber); }
+  .hero-bio strong { color: var(--text); font-weight: 500; }
+  .hero-ctas { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--green); color: #040a08; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  .btn-primary:hover { background: #33d993; transform: translateY(-2px); box-shadow: 0 8px 32px var(--green-dim); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border: 1px solid var(--border-bright); color: var(--text-dim); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+  .corner-deco { position: absolute; width: 60px; height: 60px; pointer-events: none; }
+  .corner-deco.tl { top: 20px; left: 20px; border-top: 1px solid var(--green); border-left: 1px solid var(--green); }
+  .corner-deco.tr { top: 20px; right: 20px; border-top: 1px solid var(--green); border-right: 1px solid var(--green); }
+  .corner-deco.bl { bottom: 20px; left: 20px; border-bottom: 1px solid var(--green); border-left: 1px solid var(--green); }
+  .corner-deco.br { bottom: 20px; right: 20px; border-bottom: 1px solid var(--green); border-right: 1px solid var(--green); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; padding: 100px 60px; }
+  .section-header { display: flex; align-items: center; gap: 20px; margin-bottom: 60px; }
+  .section-num { font-size: 11px; letter-spacing: 0.2em; color: var(--green); }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); color: var(--text); letter-spacing: -0.02em; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-bright), transparent); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--green), var(--border-bright), transparent); }
+  .timeline-item { position: relative; margin-bottom: 56px; }
+  .timeline-dot { position: absolute; left: -44px; top: 6px; width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 12px var(--green); }
+  .timeline-date { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .timeline-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); margin-bottom: 4px; }
+  .timeline-company { font-size: 12px; color: #b8ccbf; margin-bottom: 16px; letter-spacing: 0.05em; }
+  .timeline-points { list-style: none; }
+  .timeline-points li { font-size: 12px; color: #c4d9cc; padding: 7px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+  .timeline-points li::before { content: '▸'; color: var(--amber); flex-shrink: 0; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border-bright); }
+  .project-card { background: var(--bg); padding: 44px; position: relative; overflow: hidden; transition: background 0.3s; }
+  .project-card:hover { background: var(--bg2); }
+  .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .project-card.wide { grid-column: 1 / -1; }
+  .project-card::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--green); transition: height 0.4s ease; }
+  .project-card:hover::after { height: 100%; }
+  .project-num { font-size: 10px; letter-spacing: 0.3em; color: var(--text-muted); margin-bottom: 20px; }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; color: var(--text); line-height: 1.3; margin-bottom: 16px; }
+  .project-domain { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); background: var(--green-glow); padding: 4px 12px; margin-bottom: 20px; border: 1px solid var(--green-dim); }
+  .project-desc { font-size: 12px; color: #c4d9cc; line-height: 1.8; margin-bottom: 28px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-pill { font-size: 10px; padding: 3px 10px; border: 1px solid var(--border-bright); color: #9ab8a4; letter-spacing: 0.1em; }
+  .project-highlights { list-style: none; }
+  .project-highlights li { font-size: 12px; color: #c4d9cc; padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; }
+  .project-highlights li::before { content: '→'; color: var(--green); flex-shrink: 0; margin-top: 1px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border-bright); }
+  .skill-category { background: var(--bg); padding: 40px; transition: background 0.2s; }
+  .skill-category:hover { background: var(--bg2); }
+  .skill-cat-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .skill-cat-label::after { content: ''; flex: 1; height: 1px; background: var(--border-bright); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag { padding: 6px 14px; border: 1px solid var(--border-bright); font-size: 11px; letter-spacing: 0.1em; color: #c4d9cc; transition: all 0.2s; }
+  .skill-tag:hover { border-color: var(--green); color: var(--green); background: var(--green-glow); }
+  .skill-tag.esd { border-color: #f5a62333; color: var(--amber); }
+
+  /* ESD PILLARS */
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border-bright); }
+  .pillar-card { background: var(--bg2); padding: 36px; transition: background 0.3s; position: relative; overflow: hidden; }
+  .pillar-card:hover { background: var(--bg3); }
+  .pillar-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--green), transparent); transform: scaleX(0); transition: transform 0.4s; }
+  .pillar-card:hover::before { transform: scaleX(1); }
+  .pillar-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .pillar-card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 12px; }
+  .pillar-card-text { font-size: 12px; color: #c4d9cc; line-height: 1.8; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .cert-group-title { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--green); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border-bright); }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .cert-item { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border: 1px solid transparent; transition: all 0.2s; cursor: default; }
+  .cert-item:hover { border-color: var(--border-bright); background: var(--bg3); transform: translateX(4px); }
+  .cert-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--green-glow); border: 1px solid var(--green-dim); font-size: 13px; flex-shrink: 0; color: var(--green); font-family: 'Syne', sans-serif; font-weight: 700; }
+  .cert-icon.tech { background: var(--amber-dim); border-color: #f5a62333; color: var(--amber); }
+  .cert-name { font-size: 12px; color: #c4d9cc; line-height: 1.4; }
+
+  .divider { display: flex; align-items: center; gap: 16px; color: var(--text-muted); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; margin: 8px 0 40px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border-bright); }
+
+  footer { position: relative; z-index: 1; padding: 24px 60px; border-top: 1px solid var(--border-bright); display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .skills-grid, .projects-grid, .certs-grid, .pillars-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SWATHI//ESD</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#esd-fit">ESD Fit</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+  </ul>
+  <div class="nav-status"><div class="status-dot"></div>SUTD ESD Applicant</div>
+</nav>
+
+<!-- 1. HERO / ABOUT -->
+<section class="hero" id="about">
+  <div class="corner-deco tl"></div><div class="corner-deco tr"></div>
+  <div class="corner-deco bl"></div><div class="corner-deco br"></div>
+  <div class="hero-bg-text">ESD</div>
+  <div class="hero-content">
+    <div class="hero-tag">Engineering Systems & Design — SUTD Portfolio</div>
+    <h1>Swathi<br><span class="accent">Muraliganesh</span></h1>
+    <div class="hero-subtitle">Big Data & Analytics Graduate → Engineering Systems & Design (ESD)</div>
+    <div class="hero-bio">
+      I'm a <strong>Big Data & Analytics graduate from Temasek Polytechnic</strong> who thinks in systems. I've spent three years building data pipelines, BI dashboards, and machine learning models — and what I've come to love most is not the data itself, but <span>how interconnected systems behave, fail, and improve</span> when you design them well.<br><br>
+      ESD sits at the intersection of <strong>engineering, analytics, and human-centred design</strong> — precisely where I want to work. Whether it's optimising operations, modelling complex systems under uncertainty, or using data to make smarter policy decisions, I'm ready to go deeper. My experience at <strong>SUTD's own Career Development Centre</strong> showed me firsthand how rigorous, interdisciplinary thinking produces real institutional impact.
+    </div>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="#esd-fit" class="btn-ghost">Why ESD?</a>
+    </div>
+    <div style="margin-top:32px;display:flex;gap:32px;flex-wrap:wrap;align-items:center;padding-top:24px;border-top:1px solid var(--border-bright);">
+      <a href="mailto:swathi020306@gmail.com" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#c4d9cc;font-size:12px;transition:color 0.2s;" onmouseover="this.style.color='#00c97a'" onmouseout="this.style.color='#c4d9cc'">
+        <span style="width:28px;height:28px;border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--green);">✉</span>
+        swathi020306@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/muraliganesh-swathi-814964281" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#c4d9cc;font-size:12px;transition:color 0.2s;" onmouseover="this.style.color='#00c97a'" onmouseout="this.style.color='#c4d9cc'">
+        <span style="width:28px;height:28px;border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--green);">in</span>
+        linkedin.com/in/muraliganesh-swathi
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. EDUCATION -->
+<section id="education" style="background:var(--bg2);">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 — 2026</div>
+      <div class="timeline-role">Diploma in Big Data & Analytics</div>
+      <div class="timeline-company">Temasek Polytechnic · School of Informatics & IT</div>
+      <ul class="timeline-points">
+        <li>Data Structures and Algorithms — core computational thinking transferable to optimisation and simulation</li>
+        <li>Machine Learning and Decision Making — probabilistic models, supervised & unsupervised learning</li>
+        <li>Data Science Essentials — statistical inference, hypothesis testing, uncertainty quantification</li>
+        <li>Data Engineering in Cloud — pipeline design, system architecture, scalable infrastructure</li>
+        <li>Data Warehousing and Business Intelligence — enterprise data systems, ETL, reporting</li>
+        <li>Data Visualisation and Analytics — translating complex system outputs into actionable insight</li>
+        <li>Text and Social Media Analytics — unstructured data modelling, NLP techniques</li>
+        <li>Database Application Development — relational modelling, query optimisation</li>
+        <li>Data Management and Business Analytics — operations analytics, KPI frameworks</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2019 — 2022</div>
+      <div class="timeline-role">GCE 'O' Level Certificate</div>
+      <div class="timeline-company">Saint Anthony's Canossian Secondary School</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Mar 2026 — Jun 2026</div>
+      <div class="timeline-role">Senior Officer — Operations Analytics</div>
+      <div class="timeline-company">Singapore University of Technology and Design (SUTD) · Career Development Centre</div>
+      <ul class="timeline-points">
+        <li>Analysed attendance data across UPOP modules to identify participation patterns, bottlenecks, and non-attendance trends — a classic operations monitoring problem</li>
+        <li>Automated previously manual Excel-based workflows, redesigning the process to eliminate error-prone human touchpoints and improve system reliability</li>
+        <li>Maintained data integrity across attendance records to support downstream reporting and decision-making by the Career Coach team</li>
+        <li>Managed student enquiries end-to-end — balancing service delivery with operational constraints under real scheduling pressure</li>
+        <li>Contributed to programme delivery coordination, gaining direct exposure to how SUTD manages academic-to-career transition at an institutional level</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Sep 2025 — Feb 2026 · 6 Months</div>
+      <div class="timeline-role">BI Qlik Report Developer (Intern)</div>
+      <div class="timeline-company">Singapore University of Technology and Design (SUTD) · Career Development Centre</div>
+      <ul class="timeline-points">
+        <li>Designed and built interactive Qlik dashboards that gave institutional stakeholders visibility into complex, multi-variable operational data</li>
+        <li>Translated ambiguous stakeholder requirements into structured data models and clear reporting logic — bridging the gap between decision-makers and data systems</li>
+        <li>Managed the full delivery lifecycle: data scoping, ETL, dashboard design, UAT, deployment, and documentation — a complete systems engineering cycle</li>
+        <li>Applied data storytelling principles to make system outputs usable by non-technical stakeholders at multiple levels of the institution</li>
+        <li>Conducted integration testing and maintained version control across multiple dashboard iterations, ensuring system consistency and traceability</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. ACTIVITIES & ACHIEVEMENTS -->
+<section id="activities" style="background:var(--bg2);">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Activities & Achievements</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- UWS Fintech Programme -->
+  <div style="margin-bottom:60px;">
+    <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border-bright);">🏦 Industry Programme — Systems Design Under Constraint</div>
+    <div style="background:var(--bg);border:1px solid var(--border-bright);padding:36px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:var(--green);"></div>
+      <div style="padding-left:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:16px;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--text);margin-bottom:6px;">STEM First FinTech Programme</div>
+            <div style="font-size:12px;color:#b8ccbf;letter-spacing:0.05em;">United Women Singapore (UWS) × Citibank</div>
+          </div>
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);background:var(--green-glow);border:1px solid var(--green-dim);padding:6px 14px;white-space:nowrap;">2024 · 6 Months</div>
+        </div>
+        <p style="font-size:12px;color:#c4d9cc;line-height:1.8;margin-bottom:20px;">A competitive 6-month programme with Citibank mentors where I explored real-world system design challenges across AI, Blockchain, Cybersecurity, Data Analytics, and E-commerce through a <strong style="color:var(--text);">Design Thinking framework</strong>. The experience taught me how to scope complex problems, navigate competing constraints, prototype solutions, and present under time pressure — skills that map directly to ESD's approach to engineering system problems with human impact.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+          <div style="padding:12px 16px;border:1px solid var(--border-bright);font-size:11px;color:#c4d9cc;">▸ Scoped ambiguous real-world problems using Design Thinking</div>
+          <div style="padding:12px 16px;border:1px solid var(--border-bright);font-size:11px;color:#c4d9cc;">▸ Balanced technical feasibility with regulatory and human constraints</div>
+          <div style="padding:12px 16px;border:1px solid var(--border-bright);font-size:11px;color:#c4d9cc;">▸ Prototyped solutions under uncertainty and real-world time pressure</div>
+          <div style="padding:12px 16px;border:1px solid var(--border-bright);font-size:11px;color:#c4d9cc;">▸ Presented to industry judges — translating system thinking into narrative</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Competitions with ESD framing -->
+  <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);margin-bottom:24px;padding-bottom:10px;border-bottom:1px solid var(--border-bright);">🏆 Competitions & Achievements — CCA Overall Grade: <span style="color:var(--amber);">Excellent · 160 Points</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border-bright);margin-bottom:32px;">
+
+    <div style="background:var(--bg);padding:32px;">
+      <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">🏅 Competitions</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="padding:10px 14px;border:1px solid var(--border-bright);font-size:12px;color:#c4d9cc;">Call for Viz — Changi General Hospital<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">Data Visualisation Competition · 2025 · Applied data storytelling to a healthcare operations dataset</span></div>
+        <div style="padding:10px 14px;border:1px solid var(--border-bright);font-size:12px;color:#c4d9cc;">NTU GAIP Insurance Case Competition<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2024 · Risk modelling and system design under uncertainty</span></div>
+        <div style="padding:10px 14px;border:1px solid var(--border-bright);font-size:12px;color:#c4d9cc;">National Cashflow Competition<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2024 · Financial systems modelling and optimisation thinking</span></div>
+        <div style="padding:10px 14px;border:1px solid var(--amber-dim);border-color:#f5a62333;background:var(--amber-dim);font-size:12px;color:var(--amber);">UWS × Citibank FinTech Programme<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2024 · Systems design under regulatory and human constraints</span></div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg);padding:32px;">
+      <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">📚 Enrichment</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">MP Pitching Workshop: Art of TECHx Presentation<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2025</span></div>
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">BDA Flex Week — Essential Tech-Skills for MP<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2025</span></div>
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">Flex Week Talk — Disability Awareness<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2024</span></div>
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">IIT × ASChill 2024<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2024</span></div>
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">Resume &amp; Interview Workshop<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2024</span></div>
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">Jobstreet TechConnect 2023<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2023</span></div>
+        <div style="padding:10px 14px;border-left:2px solid var(--border-bright);font-size:12px;color:#c4d9cc;">TP Community Service Club AGM 2023<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">2023</span></div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg);padding:32px;">
+      <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">🤝 Service</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+        <div style="padding:10px 14px;border:1px solid var(--border-bright);font-size:12px;color:#c4d9cc;">Food From the Heart — Toy Buffet<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">Event Helper · 2024</span></div>
+        <div style="padding:10px 14px;border:1px solid var(--border-bright);font-size:12px;color:#c4d9cc;">CCN 2023<span style="color:#7a9e88;display:block;font-size:10px;margin-top:2px;">Event Official · 2023</span></div>
+      </div>
+      <div style="padding:20px;border:1px solid #f5a62333;background:var(--amber-dim);text-align:center;">
+        <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Overall CCA Grade</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:32px;color:var(--amber);">Excellent</div>
+        <div style="font-size:11px;color:#c4d9cc;margin-top:4px;">160 Total Points</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5. PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured">
+      <div>
+        <div class="project-num">PROJECT 01 · FEATURED</div>
+        <div class="project-domain">Operations Analytics · Service Systems</div>
+        <h3 class="project-title">Customer Satisfaction Analysis — OCBC Bank Service System</h3>
+        <p class="project-desc">I analysed walk-in and call log datasets for OCBC Bank to diagnose what was driving customer dissatisfaction across service channels. Using Tableau, I modelled how interaction duration — a controllable system parameter — correlated with satisfaction outcomes. This is fundamentally a <strong style="color:var(--text);">service operations problem</strong>: how does a complex sociotechnical system (a bank branch) perform under different conditions, and where are the leverage points for redesign?</p>
+        <p class="project-desc" style="color:var(--amber);font-size:11px;border-left:2px solid var(--amber);padding-left:12px;margin-top:-10px;">ESD Relevance: Service systems modelling, performance measurement, and identifying system levers for improvement — these are ESD problems. I did this analytically; ESD will teach me to model it mathematically and optimise it systematically.</p>
+        <div class="project-tech">
+          <span class="tech-pill">Tableau</span><span class="tech-pill">EDA</span><span class="tech-pill">Data Profiling</span><span class="tech-pill">Statistical Analysis</span><span class="tech-pill">Dashboard Design</span><span class="tech-pill">Service Operations</span>
+        </div>
+      </div>
+      <div>
+        <ul class="project-highlights">
+          <li>Integrated and profiled walk-in vs call log datasets across multiple dimensions to ensure analytical validity</li>
+          <li>Identified interaction duration as the dominant controllable driver of satisfaction — a key system lever</li>
+          <li>Modelled service channel performance gaps, surfacing where systemic redesign would have the greatest impact</li>
+          <li>Recommended process changes that connect directly to staffing, routing, and queue management decisions</li>
+          <li>Translated statistical findings into operational recommendations a decision-maker could actually act on</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT 02</div>
+      <div class="project-domain">Demand Modelling · Revenue Optimisation</div>
+      <h3 class="project-title">Revenue Management — Cruise Booking System</h3>
+      <p class="project-desc">I applied a complete ML pipeline to a cruise company's booking data — cleaning records, running EDA, building regression and classification models, and using k-means clustering to segment customers. At its core, this is a <strong style="color:var(--text);">demand forecasting and revenue optimisation problem</strong>: how do you allocate limited capacity to maximise revenue under uncertain demand? That's ESD territory.</p>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span><span class="tech-pill">Pandas</span><span class="tech-pill">Scikit-learn</span><span class="tech-pill">K-Means Clustering</span><span class="tech-pill">Regression</span><span class="tech-pill">Classification</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT 03</div>
+      <div class="project-domain">System Architecture · Data Infrastructure</div>
+      <h3 class="project-title">Hotel Chain Data Warehouse & BI System</h3>
+      <p class="project-desc">I designed a star schema data warehouse in MySQL, built ETL pipelines in Alteryx to integrate data from multiple operational sources, and created BI visualisations that surfaced occupancy trends and cross-sell opportunities. Designing this end-to-end system taught me how <strong style="color:var(--text);">architectural decisions propagate through every downstream system</strong> — a principle that applies equally to enterprise data systems and engineered infrastructure.</p>
+      <div class="project-tech">
+        <span class="tech-pill">MySQL</span><span class="tech-pill">Alteryx</span><span class="tech-pill">Star Schema Design</span><span class="tech-pill">ETL Pipelines</span><span class="tech-pill">BI Visualisation</span>
+      </div>
+    </div>
+
+    <div class="project-card wide">
+      <div class="project-num">PROJECT 04</div>
+      <div class="project-domain">Enterprise Systems · Stakeholder-Driven Delivery</div>
+      <h3 class="project-title">SBS Learning Analytics Dashboard — Trainer & Admin Views</h3>
+      <p class="project-desc">I designed two interactive Qlik dashboards for Singapore Bus Services' training platform — a Trainer View showing class performance and coaching insights, and an Admin View tracking platform-wide KPIs and pass/fail rates. This was full-cycle system delivery: requirements gathering, iterative design, version control, UAT, deployment, and documentation. It taught me what it means to build a system that real people depend on — and how far the gap between a technically correct solution and a genuinely useful one can be.</p>
+      <div class="project-tech">
+        <span class="tech-pill">Qlik Sense</span><span class="tech-pill">Dynamic Filtering</span><span class="tech-pill">KPI Design</span><span class="tech-pill">UAT</span><span class="tech-pill">Version Control</span><span class="tech-pill">Stakeholder Management</span>
+      </div>
+    </div>
+
+    <div class="project-card wide">
+      <div class="project-num">PROJECT 05</div>
+      <div class="project-domain">Unstructured Data Modelling · NLP</div>
+      <h3 class="project-title">Text & Social Media Analytics — Modelling Unstructured Systems</h3>
+      <p class="project-desc">I applied NLP techniques — topic modelling, sentiment analysis, and text clustering — to social media datasets using both SAS and Python. Social media is a complex adaptive system: emergent patterns arise from millions of individual interactions, and extracting signal from that noise requires a different kind of modelling instinct. In ESD terms, this is about understanding <strong style="color:var(--text);">emergent behaviour in large-scale human systems</strong> — exactly the kind of challenge I want to develop tools to address.</p>
+      <div class="project-tech">
+        <span class="tech-pill">SAS</span><span class="tech-pill">Python</span><span class="tech-pill">Topic Modelling</span><span class="tech-pill">Sentiment Analysis</span><span class="tech-pill">Text Clustering</span><span class="tech-pill">NLP</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 6. SKILLS -->
+<section id="skills" style="background:var(--bg2);">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Technical Stack</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-label">Analytics & Modelling</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span>
+        <span class="skill-tag">SAS</span><span class="skill-tag">SQL / MySQL</span>
+        <span class="skill-tag">Statistical Inference</span><span class="skill-tag">NLP</span><span class="skill-tag">Clustering</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-label">BI & Systems Visualisation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Qlik Sense</span><span class="skill-tag">Tableau</span><span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Alteryx</span><span class="skill-tag">KNIME</span><span class="skill-tag">Excel (Advanced)</span>
+        <span class="skill-tag">KPI Dashboard Design</span><span class="skill-tag">Stakeholder Reporting</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-label">Systems & Engineering Thinking</div>
+      <div class="skill-tags">
+        <span class="skill-tag esd">Operations Analytics</span><span class="skill-tag esd">ETL Pipeline Design</span>
+        <span class="skill-tag esd">Star Schema / DW Architecture</span><span class="skill-tag esd">Process Automation</span>
+        <span class="skill-tag esd">Requirements Engineering</span><span class="skill-tag esd">UAT & Version Control</span>
+        <span class="skill-tag esd">Design Thinking</span><span class="skill-tag esd">Data-Driven Decision Making</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-label">Cloud & Infrastructure</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS (S3)</span><span class="skill-tag">Cloud Data Engineering</span>
+        <span class="skill-tag">Machine Learning Pipelines</span><span class="skill-tag">Regression</span>
+        <span class="skill-tag">Classification</span><span class="skill-tag">Financial Modelling</span>
+        <span class="skill-tag">Risk & Forecasting</span><span class="skill-tag">3-Statement Models</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. WHY ESD — Pillars -->
+<section id="esd-fit">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Why ESD — My Fit</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="divider">How My Background Maps to ESD's Six Pillars</div>
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <span class="pillar-icon">⚙️</span>
+      <div class="pillar-card-title">Operations Research & Optimisation</div>
+      <div class="pillar-card-text">My revenue management project for the cruise company was fundamentally a capacity allocation problem under uncertain demand. My OCBC analysis identified system levers for reducing friction. I've been thinking about optimisation without the formal mathematical vocabulary — ESD will give me that language.</div>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">📊</span>
+      <div class="pillar-card-title">Stochastic Modelling & Analytics</div>
+      <div class="pillar-card-text">Across multiple projects I've applied probabilistic models — regression, classification, clustering — to real datasets with noise, missingness, and uncertainty. I'm comfortable with the messiness of real-world data. ESD's stochastic modelling track will let me formalise the probabilistic reasoning I've been practising intuitively.</div>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">🏗️</span>
+      <div class="pillar-card-title">Systems Architecture & Design</div>
+      <div class="pillar-card-text">I've designed data systems end-to-end — schema design, ETL, dashboards, deployment — and I understand how decisions made at one layer propagate through the entire stack. My hotel chain data warehouse taught me that systems thinking isn't about any single component; it's about the relationships between them.</div>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">👥</span>
+      <div class="pillar-card-title">Human-Centred Engineering</div>
+      <div class="pillar-card-text">My BI work at SUTD and SBS involved translating technical outputs into interfaces that non-technical stakeholders could genuinely use and act on. The gap between technically correct and human-usable is where most systems fail — and I've spent my internship learning to bridge it. That's human-centred design by another name.</div>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">🔗</span>
+      <div class="pillar-card-title">Interdisciplinary Integration</div>
+      <div class="pillar-card-text">I've worked across healthcare (CGH visualisation competition), financial services (OCBC, NTU insurance case), transport (SBS training platform), and hospitality (hotel DW). ESD's interdisciplinary framing is how I already see the world — good systems thinking doesn't stay in a single domain.</div>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">🌏</span>
+      <div class="pillar-card-title">Policy & Societal Impact</div>
+      <div class="pillar-card-text">The UWS × Citibank programme taught me to design within regulatory constraints, not just technical ones. I follow Singapore's approach to AI governance, digital infrastructure, and smart city planning closely. I want to build systems that work at the scale of cities and institutions — and ESD is where engineers learn to do that.</div>
+    </div>
+  </div>
+
+  <!-- What I want to study -->
+  <div style="margin-top:48px;background:var(--bg2);border:1px solid var(--border-bright);padding:40px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:var(--green);"></div>
+    <div style="padding-left:20px;">
+      <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);margin-bottom:20px;">What I Want to Study at SUTD ESD</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--text);margin-bottom:12px;">Core Modules I'm Excited About</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="padding:8px 12px;border-left:2px solid var(--green);font-size:12px;color:#c4d9cc;">Optimisation — LP, integer programming, network flows</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--green);font-size:12px;color:#c4d9cc;">Probability & Statistics for Engineering</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--green);font-size:12px;color:#c4d9cc;">Simulation Modelling and Analysis</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--green);font-size:12px;color:#c4d9cc;">Data-Driven Decision Making under Uncertainty</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--green);font-size:12px;color:#c4d9cc;">Engineering Systems Architecture</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--text);margin-bottom:12px;">Where I Want to Apply ESD</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="padding:8px 12px;border-left:2px solid var(--amber);font-size:12px;color:#c4d9cc;">Healthcare systems — capacity planning, patient flow optimisation</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--amber);font-size:12px;color:#c4d9cc;">Urban & transport systems — smart city infrastructure</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--amber);font-size:12px;color:#c4d9cc;">Financial systems — risk-aware decision support tools</div>
+            <div style="padding:8px 12px;border-left:2px solid var(--amber);font-size:12px;color:#c4d9cc;">Public policy analytics — data-informed government systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CERTIFICATIONS -->
+<section id="certifications" style="background:var(--bg2);">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div>
+      <div class="cert-group-title">📐 Analytics & Systems Thinking</div>
+      <ul class="cert-list">
+        <li class="cert-item"><div class="cert-icon">CFI</div><div class="cert-name">CFI Financial Analysis & Modeling Professional Certificate — Quantitative reasoning applied to complex financial systems</div></li>
+        <li class="cert-item"><div class="cert-icon">📈</div><div class="cert-name">Financial Modeling & Forecasting Financial Statements — Interconnected 3-statement systems modelling</div></li>
+        <li class="cert-item"><div class="cert-icon">🔮</div><div class="cert-name">Financial Forecasting with Analytics — Uncertainty and prediction in dynamic systems</div></li>
+        <li class="cert-item"><div class="cert-icon">💰</div><div class="cert-name">Using Data in Financial Analysis — Data-driven decision frameworks</div></li>
+        <li class="cert-item"><div class="cert-icon">📋</div><div class="cert-name">Excel for Financial Planning & Analysis (FP&A) — Quantitative planning tools</div></li>
+        <li class="cert-item"><div class="cert-icon">🌐</div><div class="cert-name">Introduction to Fintech — Sociotechnical systems in financial services</div></li>
+        <li class="cert-item"><div class="cert-icon">⛓️</div><div class="cert-name">Practical Blockchain and Cryptocurrency — Distributed systems design</div></li>
+        <li class="cert-item"><div class="cert-icon">🗄️</div><div class="cert-name">SQL for Finance Professionals</div></li>
+        <li class="cert-item"><div class="cert-icon">🐍</div><div class="cert-name">Getting Started with Python for Finance</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cert-group-title">⚙️ Data Engineering & Technical</div>
+      <ul class="cert-list">
+        <li class="cert-item"><div class="cert-icon tech">Q</div><div class="cert-name">Qlik Sense Essential Training — Enterprise BI and system reporting</div></li>
+        <li class="cert-item"><div class="cert-icon tech">AX</div><div class="cert-name">Alteryx Designer Core — General Knowledge</div></li>
+        <li class="cert-item"><div class="cert-icon tech">AX</div><div class="cert-name">Alteryx Designer Core — Data Preparation & ETL</div></li>
+        <li class="cert-item"><div class="cert-icon tech">🤖</div><div class="cert-name">Machine Learning with Python (LinkedIn Learning)</div></li>
+        <li class="cert-item"><div class="cert-icon tech">☁️</div><div class="cert-name">Alibaba Cloud — Apsara Clouder AI Certification</div></li>
+        <li class="cert-item"><div class="cert-icon tech">📐</div><div class="cert-name">Programming Foundations: Data Structures</div></li>
+        <li class="cert-item"><div class="cert-icon tech">🐍</div><div class="cert-name">Python Quick Start (LinkedIn Learning)</div></li>
+        <li class="cert-item"><div class="cert-icon tech">K</div><div class="cert-name">KNIME Basic Proficiency</div></li>
+        <li class="cert-item"><div class="cert-icon tech">🌱</div><div class="cert-name">Green Software Practitioner — Sustainability in engineering systems</div></li>
+        <li class="cert-item"><div class="cert-icon tech">AI</div><div class="cert-name">AI for Everyone (AI4E) v4.0</div></li>
+        <li class="cert-item"><div class="cert-icon tech">MS</div><div class="cert-name">Career Essentials in Data Analysis — Microsoft & LinkedIn</div></li>
+        <li class="cert-item"><div class="cert-icon tech">LI</div><div class="cert-name">Introduction to Career Skills in Data Analytics (LinkedIn)</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Swathi Muraliganesh · SUTD ESD Application Portfolio · 2026</span>
+  <span style="color:var(--green);">swathi020306@gmail.com</span>
+</footer>
+
+</body>
+</html>
